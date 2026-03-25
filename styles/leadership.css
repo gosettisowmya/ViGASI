@@ -1,0 +1,132 @@
+/* === VIGASI - leadership.css === */
+
+#leadership {
+  background: linear-gradient(180deg, transparent, rgba(37,99,235,0.03), transparent);
+  overflow: hidden;
+  padding-bottom: 100px;
+}
+
+/* ─── Scroll Outer Container ─── */
+.leaders-scroll-outer {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding: 20px 0 32px;
+  cursor: default;
+}
+
+/* ─── Gradient fade edges ─── */
+.leaders-fade-left,
+.leaders-fade-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 160px;
+  z-index: 2;
+  pointer-events: none;
+}
+.leaders-fade-left  { left: 0;  background: linear-gradient(to right, #020818 0%, transparent 100%); }
+.leaders-fade-right { right: 0; background: linear-gradient(to left,  #020818 0%, transparent 100%); }
+
+/* ─── Scrolling Track ─── */
+.leaders-track {
+  display: flex;
+  gap: 28px;
+  width: max-content;
+  animation: leaderScroll 22s linear infinite;
+  will-change: transform;
+}
+.leaders-scroll-outer:hover .leaders-track {
+  animation-play-state: paused;
+}
+
+@keyframes leaderScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ─── Leader Card ─── */
+.leader-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 36px 32px 32px;
+  text-align: center;
+  width: 320px;
+  flex-shrink: 0;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  position: relative;
+  overflow: hidden;
+}
+.leader-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0));
+  pointer-events: none;
+}
+.leader-card:hover {
+  transform: scale(1.05) translateY(-6px);
+  border-color: rgba(37,99,235,0.5);
+  box-shadow: 0 0 40px rgba(37,99,235,0.2), 0 20px 50px rgba(0,0,0,0.4);
+}
+
+/* ─── Circular Image ─── */
+.leader-img-circle {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto 24px;
+  border: 2px solid rgba(37,99,235,0.55);
+  box-shadow: 0 0 24px rgba(37,99,235,0.35), 0 0 50px rgba(37,99,235,0.12);
+  transition: box-shadow 0.35s ease, transform 0.35s ease;
+  background: linear-gradient(135deg, #0d1b4b, #1e3a8a);
+}
+.leader-card:hover .leader-img-circle {
+  box-shadow: 0 0 36px rgba(37,99,235,0.6), 0 0 70px rgba(37,99,235,0.25);
+  transform: scale(1.06);
+}
+.leader-img-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* ─── Leader Info ─── */
+.leader-info h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text-primary);
+}
+.leader-role {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-bottom: 14px;
+  color: var(--accent-cyan);
+}
+.leader-info p {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  .leader-card { width: 270px; padding: 28px 22px 26px; }
+  .leaders-fade-left, .leaders-fade-right { width: 80px; }
+  .leaders-track { gap: 20px; animation-duration: 18s; }
+  .leader-img-circle { width: 90px; height: 90px; }
+  .leader-card:hover { transform: scale(1.03); }
+}
+@media (max-width: 480px) {
+  .leader-card { width: 240px; padding: 24px 18px 22px; }
+  .leaders-fade-left, .leaders-fade-right { width: 48px; }
+  .leader-img-circle { width: 80px; height: 80px; }
+}

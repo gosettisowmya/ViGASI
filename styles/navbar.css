@@ -1,0 +1,95 @@
+/* === VIGASI - navbar.css === */
+
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; height: 70px;
+  background: rgba(2,8,24,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-glass);
+  transition: var(--transition);
+}
+.navbar.scrolled {
+  background: rgba(2,8,24,0.97);
+  box-shadow: 0 4px 30px rgba(37,99,235,0.15);
+}
+
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-icon {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 1rem; color: white;
+  box-shadow: 0 0 16px var(--accent-glow-blue);
+}
+.logo-text { font-size: 1.3rem; font-weight: 800; color: var(--text-primary); letter-spacing: 2px; }
+
+.nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+.nav-links a {
+  text-decoration: none; color: var(--text-secondary);
+  font-size: 0.875rem; font-weight: 500; padding: 6px 14px;
+  border-radius: 8px; transition: var(--transition); letter-spacing: 0.3px;
+}
+.nav-links a:hover,
+.nav-links a.active { color: #fff; background: rgba(37,99,235,0.15); }
+
+.nav-actions { display: flex; align-items: center; gap: 12px; }
+
+.btn-signin {
+  background: none; border: 1px solid var(--border-glass); color: var(--text-secondary);
+  padding: 8px 20px; border-radius: 8px; font-size: 0.875rem; font-weight: 500;
+  cursor: pointer; transition: var(--transition); font-family: inherit;
+}
+.btn-signin:hover { border-color: var(--accent-blue); color: #fff; }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  border: none; color: white; padding: 8px 22px; border-radius: 8px;
+  font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: var(--transition);
+  font-family: inherit; box-shadow: 0 0 20px var(--accent-glow-blue);
+  position: relative; overflow: hidden;
+}
+.btn-primary::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+  opacity: 0; transition: opacity 0.3s;
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 0 30px rgba(37,99,235,0.6); }
+.btn-primary:hover::after { opacity: 1; }
+.btn-primary span { position: relative; z-index: 1; }
+
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+.hamburger span { display: block; width: 24px; height: 2px; background: var(--text-primary); border-radius: 2px; transition: var(--transition); }
+
+/* Mobile Menu */
+.mobile-menu {
+  display: none; position: fixed; top: 70px; left: 0; right: 0; z-index: 999;
+  background: rgba(2,8,24,0.98); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-glass); padding: 20px 24px;
+  flex-direction: column; gap: 4px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  text-decoration: none; color: var(--text-secondary); padding: 12px 16px;
+  border-radius: 8px; font-weight: 500; transition: var(--transition);
+}
+.mobile-menu a:hover { color: #fff; background: rgba(37,99,235,0.1); }
+
+/* ─── Responsive ─── */
+@media (max-width: 1024px) {
+  .navbar { padding: 0 28px; }
+  .nav-links a { padding: 6px 10px; font-size: 0.82rem; }
+}
+@media (max-width: 768px) {
+  .navbar { padding: 0 20px; height: 64px; }
+  .nav-links, .nav-actions { display: none; }
+  .hamburger { display: flex; }
+  .logo-text { font-size: 1.1rem; letter-spacing: 1.5px; }
+  .mobile-menu { top: 64px; padding: 16px 16px 24px; }
+  .mobile-menu a { font-size: 1rem; padding: 14px 16px; min-height: 48px; display: flex; align-items: center; }
+}
+@media (max-width: 480px) {
+  .navbar { padding: 0 16px; }
+  .mobile-menu a { min-height: 52px; font-size: 1rem; }
+}

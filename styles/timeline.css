@@ -1,0 +1,64 @@
+/* === VIGASI - timeline.css === */
+
+#timeline { position: relative; }
+
+.timeline-wrap { position: relative; max-width: 900px; margin: 0 auto; }
+
+.timeline-line {
+  position: absolute; left: 50%; top: 0; bottom: 0; width: 2px;
+  background: linear-gradient(to bottom, var(--accent-blue), var(--accent-purple), var(--accent-cyan));
+  transform: translateX(-50%);
+  box-shadow: 0 0 12px var(--accent-glow-blue);
+}
+
+.timeline-item {
+  display: flex; align-items: center; margin-bottom: 56px; position: relative;
+}
+.timeline-item:nth-child(odd)  { flex-direction: row-reverse; }
+.timeline-item:nth-child(odd) .tl-card  { margin-right: 56px; margin-left: 0; text-align: right; }
+.timeline-item:nth-child(even) .tl-card { margin-left: 56px; }
+
+.tl-dot {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  width: 18px; height: 18px; border-radius: 50%; z-index: 2; flex-shrink: 0;
+  background: var(--accent-blue);
+  box-shadow: 0 0 16px var(--accent-glow-blue), 0 0 32px var(--accent-glow-blue);
+  border: 3px solid var(--bg-primary);
+}
+
+.tl-card {
+  width: calc(50% - 56px); background: var(--bg-card); border: 1px solid var(--border-glass);
+  border-radius: var(--radius-card); padding: 28px 28px; backdrop-filter: blur(12px);
+  transition: var(--transition);
+}
+.tl-card:hover { border-color: rgba(37,99,235,0.4); box-shadow: 0 0 30px rgba(37,99,235,0.12); transform: translateY(-4px); }
+
+.tl-year { font-size: 0.8rem; font-weight: 700; color: var(--accent-cyan); letter-spacing: 2px; margin-bottom: 8px; }
+.tl-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+.tl-card p  { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.65; }
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  #timeline { padding: 64px 20px; }
+  .timeline-wrap { padding-left: 36px; }
+  .timeline-line { left: 9px; transform: none; }
+  .timeline-item,
+  .timeline-item:nth-child(odd) {
+    flex-direction: column; align-items: flex-start;
+    margin-bottom: 36px; position: relative;
+  }
+  .tl-dot { left: -27px; transform: none; position: absolute; top: 12px; }
+  .tl-card,
+  .timeline-item:nth-child(odd) .tl-card {
+    width: 100%; margin: 0; text-align: left;
+    padding: 20px 18px;
+  }
+  .tl-year { font-size: 0.75rem; }
+  .tl-card h3 { font-size: 1rem; }
+  .tl-card p  { font-size: 0.85rem; }
+}
+@media (max-width: 480px) {
+  .timeline-wrap { padding-left: 28px; }
+  .tl-dot { left: -21px; }
+  .tl-card, .timeline-item:nth-child(odd) .tl-card { padding: 16px 14px; }
+}

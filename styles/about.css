@@ -1,0 +1,35 @@
+/* === VIGASI - about.css === */
+
+#about {
+  background: linear-gradient(180deg, transparent 0%, rgba(37,99,235,0.03) 50%, transparent 100%);
+}
+
+/* Hero Image Section */
+.hero-image-section { padding: 0 48px 100px; }
+.hero-image-wrap {
+  max-width: 1200px; margin: 0 auto; border-radius: 24px; overflow: hidden;
+  border: 1px solid var(--border-glass); position: relative;
+  box-shadow: 0 0 60px rgba(37,99,235,0.15), 0 40px 80px rgba(0,0,0,0.5);
+  transition: var(--transition);
+}
+.hero-image-wrap:hover { transform: scale(1.01); box-shadow: 0 0 80px rgba(37,99,235,0.25), 0 40px 80px rgba(0,0,0,0.6); }
+.hero-image-wrap img { width: 100%; display: block; object-fit: cover; height: 520px; }
+.hero-image-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 50%, rgba(2,8,24,0.7) 100%);
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 1024px) {
+  .hero-image-section { padding: 0 28px 80px; }
+}
+@media (max-width: 768px) {
+  .hero-image-section { padding: 0 20px 64px; }
+  .hero-image-wrap { border-radius: 16px; }
+  .hero-image-wrap img { height: 220px; }
+  .hero-image-wrap:hover { transform: none; }
+}
+@media (max-width: 480px) {
+  .hero-image-section { padding: 0 16px 52px; }
+  .hero-image-wrap img { height: 185px; }
+}
