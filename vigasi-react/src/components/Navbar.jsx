@@ -1,4 +1,5 @@
 import { useEffect, useState, useRef } from 'react'
+import '../styles/navbar.css'
 
 const navItems = [
   { label: 'Home',       href: '#home' },

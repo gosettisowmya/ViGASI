@@ -1,3 +1,5 @@
+import '../styles/hero.css'
+
 export default function Hero() {
   function handleAnchor(e, href) {
     e.preventDefault()

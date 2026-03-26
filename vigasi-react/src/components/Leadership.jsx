@@ -1,3 +1,5 @@
+import '../styles/leadership.css'
+
 const leaders = [
   {
     img: '/images/leader_ceo.png',

@@ -1,3 +1,5 @@
+import '../styles/footer.css'
+
 function handleAnchor(e, href) {
   e.preventDefault()
   const target = document.querySelector(href)

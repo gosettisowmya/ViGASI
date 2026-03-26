@@ -1,3 +1,5 @@
+import '../styles/cta.css'
+
 export default function CTA() {
   function handleAnchor(e, href) {
     e.preventDefault()

@@ -1,0 +1,15 @@
+/* === VALUES === */
+#values { background: linear-gradient(180deg, transparent, rgba(139,92,246,0.03), transparent); }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .grid-3, .grid-4 { grid-template-columns: 1fr; gap: 16px; }
+  .glass-card { padding: 28px 24px; }
+  .glass-card:hover { transform: none; }
+}
+@media (max-width: 480px) {
+  .glass-card { padding: 22px 16px; }
+  .card-icon { width: 44px; height: 44px; font-size: 1.1rem; margin-bottom: 16px; }
+  .glass-card h3 { font-size: 1.05rem; }
+  .glass-card p { font-size: 0.86rem; }
+}

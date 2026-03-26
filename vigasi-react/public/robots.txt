@@ -1,0 +1,10 @@
+# robots.txt – VIGASI
+# https://www.vigasi.com/robots.txt
+
+User-agent: *
+Allow: /
+
+# Disallow admin or private paths (add as needed)
+# Disallow: /admin/
+
+Sitemap: https://www.vigasi.com/sitemap.xml

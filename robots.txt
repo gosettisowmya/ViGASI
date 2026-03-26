@@ -1,0 +1,7 @@
+# robots.txt – VIGASI
+# https://www.vigasi.com/robots.txt
+
+User-agent: *
+Allow: /
+
+Sitemap: https://www.vigasi.com/sitemap.xml

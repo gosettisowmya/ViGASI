@@ -1,3 +1,5 @@
+import '../styles/values.css'
+
 const values = [
   { icon: '🧠', iconClass: 'icon-purple', title: 'Super Intelligence',  desc: 'We build systems that think, learn, and evolve — placing artificial intelligence at the core of everything we do.' },
   { icon: '📈', iconClass: 'icon-cyan',   title: 'Visionary Growth',    desc: 'We pursue exponential growth, not incremental improvements. Our ambition shapes industries, not just companies.' },

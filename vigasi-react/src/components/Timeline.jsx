@@ -1,3 +1,5 @@
+import '../styles/timeline.css'
+
 const milestones = [
   {
     year: '2019',
